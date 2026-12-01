@@ -1,20 +1,18 @@
 import './App.css'
-import TaskForm from './components/TaskForm'
-import Header from './components/Header'
-import Stats from './components/Stats'
-import TaskList from './components/TaskList'
+import TaskForm from './components/TaskForm/TaskForm'
+import Header from './components/Header/Header'
+import Stats from './components/Stats/Stats'
+import TaskList from './components/TaskList/TaskList'
 
-function App() {
-  return (
-    <>
-      <Header />
-      <main>
-        <TaskForm />
-        <Stats />
-        <TaskList />
-      </main>
-    </>
-  )
-}
+const App = () => (
+  <>
+    <Header />
+    <main className="max-w-2xl mx-auto px-4 pb-12">
+      <TaskForm />
+      <Stats />
+      <TaskList />
+    </main>
+  </>
+)
 
 export default App
