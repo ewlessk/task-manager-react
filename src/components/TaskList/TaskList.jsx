@@ -1,23 +1,30 @@
-
 import SortSelect from './SortSelect/SortSelect'
 import Search from './Search/Search'
 import Filters from './Filters/Filters'
 import TaskItems from './TaskItems/TaskItems'
 
+import './TaskList.scss'
+
 const TaskList = () => (
-    <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-color)] p-5 md:p-6 mb-5 shadow-lg">
-        <h2 className="text-lg font-semibold text-[var(--text-color)] mb-5">
+    <section className="task-list p-5 md:p-6 mb-5 shadow-lg">
+        <h2 className="task-list__title text-lg font-semibold mb-5">
             Список задач
         </h2>
 
-        <SortSelect />
-        <Search />
+        <div className="task-list__controls flex flex-col gap-4">
+            <SortSelect />
+            <Search />
+            <Filters />
+        </div>
 
-        <Filters />
-
-        <div className="min-h-[200px]">
+        <div className="task-list__content min-h-[200px]">
             <TaskItems />
-            <p id="empty-message" className="py-4 text-center text-[var(--muted-color)]" hidden>
+
+            <p
+                id="empty-message"
+                className="task-list__empty py-4 text-center"
+                hidden
+            >
                 Задач пока нет
             </p>
         </div>
@@ -25,7 +32,7 @@ const TaskList = () => (
         <button
             id="reset-button"
             type="button"
-            className="mt-4 rounded-xl border border-[var(--border-color)] px-4 py-2 text-sm text-[var(--text-color)] transition hover:border-[var(--accent-color)] hover:bg-[var(--primary-color)]"
+            className="task-list__reset mt-4 px-4 py-2 text-sm"
         >
             Сбросить
         </button>

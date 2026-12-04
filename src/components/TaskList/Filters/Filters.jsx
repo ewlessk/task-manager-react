@@ -1,29 +1,31 @@
+import './Filters.scss'
+
 const Filters = () => (
-    <fieldset
-        id="filters"
-        aria-label="Фильтр задач"
-        className="mb-4 flex flex-wrap gap-2"
-    >
-        <label className="cursor-pointer">
-            <input type="radio" name="filter" value="all" className="peer sr-only" defaultChecked />
-            <span className="block rounded-xl border border-[#4a3a40] bg-[#151215] px-4 py-2 text-sm text-[var(--text-color)] transition hover:border-[var(--accent-color)] peer-checked:border-[var(--accent-color)] peer-checked:bg-[var(--primary-color)] peer-focus-visible:border-[var(--accent-color)]">
-                Все
-            </span>
-        </label>
+    <div className="filters flex flex-wrap gap-2">
+        <button
+            type="button"
+            className="filters__button filters__button--active px-4 py-2 text-sm"
+            data-filter="all"
+        >
+            Все
+        </button>
 
-        <label className="cursor-pointer">
-            <input type="radio" name="filter" value="active" className="peer sr-only" />
-            <span className="block rounded-xl border border-[#4a3a40] bg-[#151215] px-4 py-2 text-sm text-[var(--text-color)] transition hover:border-[var(--accent-color)] peer-checked:border-[var(--accent-color)] peer-checked:bg-[var(--primary-color)] peer-focus-visible:border-[var(--accent-color)]">
-                Активные
-            </span>
-        </label>
+        <button
+            type="button"
+            className="filters__button px-4 py-2 text-sm"
+            data-filter="active"
+        >
+            Активные
+        </button>
 
-        <label className="cursor-pointer">
-            <input type="radio" name="filter" value="completed" className="peer sr-only" />
-            <span className="block rounded-xl border border-[#4a3a40] bg-[#151215] px-4 py-2 text-sm text-[var(--text-color)] transition hover:border-[var(--accent-color)] peer-checked:border-[var(--accent-color)] peer-checked:bg-[var(--primary-color)] peer-focus-visible:border-[var(--accent-color)]">
-                Выполненные
-            </span>
-        </label>
-    </fieldset>
+        <button
+            type="button"
+            className="filters__button px-4 py-2 text-sm"
+            data-filter="completed"
+        >
+            Выполненные
+        </button>
+    </div>
 )
+
 export default Filters
