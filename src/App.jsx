@@ -1,22 +1,18 @@
 import './App.css'
 import { useState } from 'react'
-import Header from './components/Header/Header'
+import Layout from './components/Layout'
 import TaskForm from './components/TaskForm/TaskForm'
 import Stats from './components/Stats/Stats'
 import TaskList from './components/TaskList/TaskList'
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  const [data, setData] = useState([])
   return (
-    <>
-      <Header />
-
-      <main className="app">
-        <TaskForm setTasks={setTasks} />
-        <Stats tasks={tasks} />
-        <TaskList tasks={tasks} setTasks={setTasks} />
-      </main>
-    </>
+    <Layout>
+      <TaskForm setData={setData} />
+      <Stats data={data} />
+      <TaskList data={data} setData={setData} />
+    </Layout>
   )
 }
 

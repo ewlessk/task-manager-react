@@ -1,22 +1,22 @@
 @use '../../styles/variables.scss' as vars;
 
 .header {
+  color: vars.$text-color;
+
+  &__title {
     color: vars.$text-color;
+  }
 
-    &__title {
-        color: vars.$text-color;
-    }
+  &__description {
+    color: vars.$muted-color;
+  }
 
-    &__description {
-        color: vars.$muted-color;
-    }
+  &__total {
+    color: vars.$muted-color;
+  }
 
-    &__total {
-        color: vars.$muted-color;
-    }
-
-    &__count {
-        color: vars.$accent-color;
-        font-weight: bold;
-    }
+  &__count {
+    color: vars.$accent-color;
+    font-weight: bold;
+  }
 }

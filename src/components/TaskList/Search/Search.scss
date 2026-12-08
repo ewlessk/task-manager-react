@@ -1,26 +1,28 @@
 @use '../../../styles/variables.scss' as vars;
 
 .search {
-    &__label {
-        display: block;
-        color: vars.$muted-color;
+  &__label {
+    display: block;
+    color: vars.$muted-color;
+  }
+
+  &__input {
+    background-color: vars.$background-color;
+    color: vars.$text-color;
+    border: 1px solid vars.$border-color;
+    border-radius: 12px;
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+
+    &::placeholder {
+      color: vars.$muted-color;
     }
 
-    &__input {
-        background-color: vars.$background-color;
-        color: vars.$text-color;
-        border: 1px solid vars.$border-color;
-        border-radius: 12px;
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
-
-        &::placeholder {
-            color: vars.$muted-color;
-        }
-
-        &:focus {
-            border-color: vars.$accent-color;
-            box-shadow: 0 0 0 2px rgba(180, 74, 89, 0.2);
-        }
+    &:focus {
+      border-color: vars.$accent-color;
+      box-shadow: 0 0 0 2px rgba(180, 74, 89, 0.2);
     }
+  }
 }

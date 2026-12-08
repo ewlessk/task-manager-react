@@ -1,27 +1,30 @@
 @use '../../../styles/variables.scss' as vars;
 
 .filters {
-    &__button {
-        background-color: transparent;
-        color: vars.$muted-color;
-        border: 1px solid vars.$border-color;
-        border-radius: 999px;
-        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  &__button {
+    background-color: transparent;
+    color: vars.$muted-color;
+    border: 1px solid vars.$border-color;
+    border-radius: 999px;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
 
-        &:hover {
-            color: vars.$text-color;
-            border-color: vars.$accent-color;
-        }
-
-        &--active {
-            background-color: vars.$primary-color;
-            color: white;
-            border-color: vars.$primary-color;
-
-            &:hover {
-                background-color: vars.$accent-color;
-                border-color: vars.$accent-color;
-            }
-        }
+    &:hover {
+      color: vars.$text-color;
+      border-color: vars.$accent-color;
     }
+
+    &--active {
+      background-color: vars.$primary-color;
+      color: white;
+      border-color: vars.$primary-color;
+
+      &:hover {
+        background-color: vars.$accent-color;
+        border-color: vars.$accent-color;
+      }
+    }
+  }
 }

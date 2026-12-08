@@ -28,7 +28,7 @@ body {
   cursor: pointer;
 }
 
-.task-checkbox-label input[type="checkbox"] {
+.task-checkbox-label input[type='checkbox'] {
   position: absolute;
   opacity: 0;
   width: 1px;
@@ -47,7 +47,7 @@ body {
 }
 
 .task-checkbox-label .checkbox::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 6px;
   top: 2px;
