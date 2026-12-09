@@ -1,11 +1,11 @@
-import './StatItem.scss'
+import styles from './StatItem.module.scss';
 
 const StatItem = ({ title, value }) => (
-  <li className="stat-item p-4">
-    <span className="stat-item__label">{title}</span>
+  <li className={`${styles['stat-item']} p-4`}>
+    <span className={`${styles['stat-item__label']}`}>{title}</span>
 
-    <span className="stat-item__value block mt-2">{value}</span>
+    <span className={`${styles['stat-item__value']} block mt-2`}>{value}</span>
   </li>
-)
+);
 
-export default StatItem
+export default StatItem;

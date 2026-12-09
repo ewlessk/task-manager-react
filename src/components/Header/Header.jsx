@@ -1,4 +1,4 @@
-import './Header.scss'
+import './Header.scss';
 
 const Header = () => (
   <header className="header max-w-2xl mx-auto px-6 pt-12 pb-8 text-center">
@@ -13,6 +13,6 @@ const Header = () => (
       <span className="header__count"> 0</span>
     </p>
   </header>
-)
+);
 
-export default Header
+export default Header;
