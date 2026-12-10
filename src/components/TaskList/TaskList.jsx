@@ -8,6 +8,8 @@ import styles from './TaskList.module.scss';
 
 const TaskList = ({ data, setData }) => {
   const [sortOption, setSortOption] = useState('default');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterOption, setFilterOption] = useState('all');
 
   return (
     <section className={`${styles['task-list']} p-5 md:p-6 mb-5 shadow-lg`}>
@@ -15,12 +17,18 @@ const TaskList = ({ data, setData }) => {
 
       <div className={`${styles['task-list__controls']} flex flex-col gap-4`}>
         <SortSelect sortOption={sortOption} setSortOption={setSortOption} />
-        <Search />
-        <Filters />
+        <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <Filters filterOption={filterOption} setFilterOption={setFilterOption} />
       </div>
 
       <div className={`${styles['task-list__content']} min-h-[200px]`}>
-        <TaskItems data={data} setData={setData} sortOption={sortOption} />
+        <TaskItems
+          data={data}
+          setData={setData}
+          sortOption={sortOption}
+          searchTerm={searchTerm}
+          filterOption={filterOption}
+        />
 
         <p id="empty-message" className={`${styles['task-list__empty']} py-4 text-center`} hidden>
           Задач пока нет

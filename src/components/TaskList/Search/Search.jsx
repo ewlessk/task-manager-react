@@ -1,10 +1,5 @@
-import { useState } from 'react';
-
 import styles from './Search.module.scss';
-
-const Search = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-
+const Search = ({ searchTerm, setSearchTerm }) => {
   return (
     <div className={styles.search}>
       <label htmlFor="search-input" className={styles['search__label']}>
