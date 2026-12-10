@@ -10,7 +10,11 @@ const TaskList = ({ data, setData }) => {
   const [sortOption, setSortOption] = useState('default');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterOption, setFilterOption] = useState('all');
-
+  const handleReset = () => {
+    setSortOption('default');
+    setSearchTerm('');
+    setFilterOption('all');
+  };
   return (
     <section className={`${styles['task-list']} p-5 md:p-6 mb-5 shadow-lg`}>
       <h2 className={`${styles['task-list__title']} text-lg font-semibold mb-5`}>Список задач</h2>
@@ -39,6 +43,7 @@ const TaskList = ({ data, setData }) => {
         id="reset-button"
         type="button"
         className={`${styles['task-list__reset']} mt-4 px-4 py-2 text-sm`}
+        onClick={handleReset}
       >
         Сбросить
       </button>
