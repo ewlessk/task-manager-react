@@ -10,7 +10,7 @@ import TaskList from './components/TaskList/TaskList';
 function App() {
   const [data, setData] = useState([]);
   return (
-    <Layout>
+    <Layout totalTasks={data.length}>
       <TaskForm setData={setData} />
       <Stats data={data} />
       <TaskList data={data} setData={setData} />

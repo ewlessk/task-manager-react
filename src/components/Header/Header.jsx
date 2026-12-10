@@ -1,6 +1,6 @@
 import './Header.scss';
 
-const Header = () => (
+const Header = ({totalTasks}) => (
   <header className="header max-w-2xl mx-auto px-6 pt-12 pb-8 text-center">
     <h1 className="header__title text-[32px] font-bold">Task Manager</h1>
 
@@ -10,7 +10,7 @@ const Header = () => (
 
     <p className="header__total mt-5">
       Всего задач:
-      <span className="header__count"> 0</span>
+      <span className="header__count"> {totalTasks}</span>
     </p>
   </header>
 );
