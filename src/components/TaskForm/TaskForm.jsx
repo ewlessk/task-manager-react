@@ -7,7 +7,7 @@ const TaskForm = ({ setData }) => {
   const [title, setTitle] = useState('');
 
   const addTask = (newTask) => {
-    setData((prevData) => [...prevData, newTask]);
+    setData((prevData) => [newTask, ...prevData]);
   };
 
   const handleSubmit = (event) => {
