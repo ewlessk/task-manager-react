@@ -1,7 +1,12 @@
+import { useContext } from 'react';
+
+import { TaskContext } from '../../../context/TaskContext';
 import TaskItem from '../../TaskItem/TaskItem';
 import styles from './TaskItems.module.scss';
 
-const TaskItems = ({ data, setData, sortOption, searchTerm, filterOption }) => {
+const TaskItems = ({ sortOption, searchTerm, filterOption }) => {
+  const { data, setData } = useContext(TaskContext);
+
   const filteredData = data.filter((task) => {
     const matchesSearch = task.title.toLowerCase().includes(searchTerm.toLowerCase());
 
@@ -25,6 +30,11 @@ const TaskItems = ({ data, setData, sortOption, searchTerm, filterOption }) => {
 
   return (
     <ul className={`${styles['task-items']}`}>
+      {sortedData.length === 0 && (
+        <li id="empty-message" className={`${styles['task-items__empty']} py-4 text-center`}>
+          Задач пока нет
+        </li>
+      )}
       {sortedData.map((task) => (
         <TaskItem key={task.id} task={task} setData={setData} />
       ))}

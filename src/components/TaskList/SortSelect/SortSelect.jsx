@@ -11,7 +11,7 @@ const sortOptions = [
 const SortSelect = ({ sortOption, setSortOption }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const currentOption = sortOptions.find((option) => option.id === sortOption);
+  const currentOption = sortOptions.find((option) => option.id === sortOption) || sortOptions[0];
 
   const handleOptionClick = (id) => {
     setSortOption(id);

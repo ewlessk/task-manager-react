@@ -1,12 +1,15 @@
+import { useContext } from 'react';
 import { useState } from 'react';
 
+import { TaskContext } from '../../context/TaskContext';
 import Filters from './Filters/Filters';
 import Search from './Search/Search';
 import SortSelect from './SortSelect/SortSelect';
 import TaskItems from './TaskItems/TaskItems';
 import styles from './TaskList.module.scss';
 
-const TaskList = ({ data, setData }) => {
+const TaskList = () => {
+  const { data, setData } = useContext(TaskContext);
   const [sortOption, setSortOption] = useState('default');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterOption, setFilterOption] = useState('all');
@@ -26,17 +29,7 @@ const TaskList = ({ data, setData }) => {
       </div>
 
       <div className={`${styles['task-list__content']} min-h-[200px]`}>
-        <TaskItems
-          data={data}
-          setData={setData}
-          sortOption={sortOption}
-          searchTerm={searchTerm}
-          filterOption={filterOption}
-        />
-
-        <p id="empty-message" className={`${styles['task-list__empty']} py-4 text-center`} hidden>
-          Задач пока нет
-        </p>
+        <TaskItems sortOption={sortOption} searchTerm={searchTerm} filterOption={filterOption} />
       </div>
 
       <button

@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 
 import { createId } from '../../utils/createId';
 import styles from './TaskForm.module.scss';
 
-const TaskForm = ({ setData }) => {
+const TaskForm = () => {
   const [title, setTitle] = useState('');
+  const { setData } = useContext(TaskContext);
 
   const addTask = (newTask) => {
     setData((prevData) => [newTask, ...prevData]);

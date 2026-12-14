@@ -1,10 +1,10 @@
-import './Filters.scss';
+import styles from './Filters.module.scss';
 
 const Filters = ({ filterOption, setFilterOption }) => (
-  <div className="filters flex flex-wrap gap-2">
+  <div className={`${styles['filters']} flex flex-wrap gap-2`}>
     <button
       type="button"
-      className={`filters__button ${filterOption === 'all' ? 'filters__button--active' : ''} px-4 py-2 text-sm`}
+      className={`${styles['filters__button']} ${filterOption === 'all' ? `${styles['filters__button--active']}` : ''} px-4 py-2 text-sm`}
       data-filter="all"
       onClick={() => setFilterOption('all')}
     >
@@ -13,7 +13,7 @@ const Filters = ({ filterOption, setFilterOption }) => (
 
     <button
       type="button"
-      className={`filters__button ${filterOption === 'active' ? 'filters__button--active' : ''} px-4 py-2 text-sm`}
+      className={`${styles['filters__button']} ${filterOption === 'active' ? `${styles['filters__button--active']}` : ''} px-4 py-2 text-sm`}
       data-filter="active"
       onClick={() => setFilterOption('active')}
     >
@@ -22,7 +22,7 @@ const Filters = ({ filterOption, setFilterOption }) => (
 
     <button
       type="button"
-      className={`filters__button ${filterOption === 'completed' ? 'filters__button--active' : ''} px-4 py-2 text-sm`}
+      className={`${styles['filters__button']} ${filterOption === 'completed' ? `${styles['filters__button--active']}` : ''} px-4 py-2 text-sm`}
       data-filter="completed"
       onClick={() => setFilterOption('completed')}
     >
